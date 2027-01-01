@@ -2,6 +2,7 @@ import type {
   ExtensionAPI,
   ExtensionCommandContext,
 } from "@earendil-works/pi-coding-agent";
+import type { ExtensionCommandContext as OmpExtensionCommandContext } from "@oh-my-pi/pi-coding-agent";
 import {
   applyConfigAnswers,
   type ConfigMode,
@@ -218,15 +219,13 @@ export function registerSystemOneCommands(
       ctx.ui.notify(debugSummary(history.entries), "info");
       return;
     }
-    await ctx.ui.custom<void>(
-      (tui, theme, _keybindings, done) =>
+    const ui = ctx.ui as unknown as OmpExtensionCommandContext["ui"];
+    await ui.custom<void>(
+      (ui, theme, _keybindings, done) =>
         new DebugOverlay([...history.entries], theme, done, () =>
-          tui.requestRender(),
+          ui.requestRender(),
         ),
-      {
-        overlay: true,
-        overlayOptions: { anchor: "center", width: 70, maxHeight: 24 },
-      },
+      { overlay: true },
     );
   }
 
