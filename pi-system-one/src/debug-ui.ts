@@ -1,9 +1,5 @@
-import type { Theme } from "@earendil-works/pi-coding-agent";
-import {
-  matchesKey,
-  truncateToWidth,
-  visibleWidth,
-} from "@earendil-works/pi-tui";
+import type { Theme } from "@oh-my-pi/pi-coding-agent";
+import { truncate, visibleWidth } from "@oh-my-pi/pi-tui/text/width";
 import type { DebugEntry } from "./debug.ts";
 
 function counts(entry: DebugEntry): string {
@@ -48,16 +44,11 @@ export class DebugOverlay {
   }
 
   handleInput(data: string): void {
-    if (
-      matchesKey(data, "escape") ||
-      matchesKey(data, "q") ||
-      matchesKey(data, "ctrl+c")
-    )
-      this.done();
-    else if (matchesKey(data, "up") || matchesKey(data, "k")) {
+    if (data === "\u001b" || data === "q" || data === "\u0003") this.done();
+    else if (data === "\u001b[A" || data === "\u001bOA" || data === "k") {
       this.selected = Math.max(0, this.selected - 1);
       this.requestRender();
-    } else if (matchesKey(data, "down") || matchesKey(data, "j")) {
+    } else if (data === "\u001b[B" || data === "\u001bOB" || data === "j") {
       this.selected = Math.min(
         Math.max(0, this.entries.length - 1),
         this.selected + 1,
@@ -109,7 +100,7 @@ export class DebugOverlay {
     lines.push("", th.fg("text", " ↑/↓ browse · q/Esc close"));
     const output = [th.fg("border", `╭${"─".repeat(inner)}╮`)];
     for (const line of lines) {
-      const clipped = truncateToWidth(line, inner, "…", true);
+      const clipped = truncate(line, inner, "…", true);
       output.push(
         th.fg("border", "│") +
           clipped +
@@ -120,6 +111,4 @@ export class DebugOverlay {
     output.push(th.fg("border", `╰${"─".repeat(inner)}╯`));
     return output;
   }
-
-  invalidate(): void {}
 }
