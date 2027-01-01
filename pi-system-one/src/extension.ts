@@ -20,9 +20,9 @@ export function systemOneSkillsDir(): string {
   return join(dirname(fileURLToPath(import.meta.url)), "..", "skills");
 }
 
-/** Same as above for the bundled `/judge` prompt template. */
-export function systemOnePromptsDir(): string {
-  return join(dirname(fileURLToPath(import.meta.url)), "..", "prompts");
+/** Same as above for the bundled `/judge` command/prompt template. */
+export function systemOneCommandsDir(): string {
+  return join(dirname(fileURLToPath(import.meta.url)), "..", "commands");
 }
 
 export default function piSystemOneExtension(pi: ExtensionAPI) {
@@ -60,6 +60,6 @@ export default function piSystemOneExtension(pi: ExtensionAPI) {
   // registration.
   pi.on("resources_discover", () => ({
     skillPaths: [systemOneSkillsDir()],
-    promptPaths: [systemOnePromptsDir()],
+    promptPaths: [systemOneCommandsDir()],
   }));
 }

@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import piSystemOneExtension, {
-  systemOnePromptsDir,
+  systemOneCommandsDir,
   systemOneSkillsDir,
 } from "../src/extension.ts";
 import type { buildSystemOneTool } from "../src/tool.ts";
@@ -311,7 +311,7 @@ describe("extension resources", () => {
     }
   });
 
-  it("contributes a valid /judge prompt template", async () => {
+  it("contributes the /judge command as a Pi prompt template", async () => {
     const prev = process.env.SYSTEM_ONE_BASE_URL;
     process.env.SYSTEM_ONE_BASE_URL = "http://localhost:8008";
     try {
@@ -330,7 +330,7 @@ describe("extension resources", () => {
         promptPaths: string[];
       };
       assert.equal(result.promptPaths.length, 1);
-      assert.equal(result.promptPaths[0], systemOnePromptsDir());
+      assert.equal(result.promptPaths[0], systemOneCommandsDir());
       const judgeMd = join(result.promptPaths[0], "judge.md");
       assert.ok(existsSync(judgeMd), `missing ${judgeMd}`);
       const content = readFileSync(judgeMd, "utf-8");
